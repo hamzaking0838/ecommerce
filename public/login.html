@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — ShopZone</title>
+  <meta name="description" content="Login to your ShopZone account to track orders and manage your profile.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <style>
+    .auth-logo {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .pass-wrap {
+      position: relative;
+    }
+    .pass-wrap input {
+      padding-right: 3rem;
+    }
+    .pass-toggle {
+      position: absolute; right: .75rem; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      color: var(--text3); font-size: 1rem;
+      cursor: pointer; padding: .25rem;
+      transition: color .2s;
+    }
+    .pass-toggle:hover { color: var(--text); }
+    .divider-text {
+      display: flex; align-items: center; gap: .75rem;
+      color: var(--text3); font-size: .82rem; margin: 1.25rem 0;
+    }
+    .divider-text::before, .divider-text::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="page-content">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-logo">🛒</div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to your ShopZone account</p>
+
+        <div id="loginAlert"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-control"
+                   placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPassword" class="form-control"
+                     placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="pass-toggle" onclick="togglePassword('loginPassword', this)">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:.5rem">
+            🔑 Login
+          </button>
+        </form>
+
+        <div class="divider-text">or</div>
+
+        <div class="auth-footer">
+          Don't have an account?
+          <a href="/register.html" class="auth-link"> Create one free →</a>
+        </div>
+        <div class="auth-footer" style="margin-top:.5rem">
+          <a href="/index.html" class="auth-link" style="font-size:.82rem; color:var(--text3)">
+            ← Continue as Guest
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

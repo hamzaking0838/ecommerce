@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopZone — Premium E-Commerce Store</title>
+  <meta name="description" content="Discover amazing products at unbeatable prices. Shop electronics, clothing, books, sports gear and more at ShopZone.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <!-- Hero Section -->
+  <div class="page-content">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">✨ New Arrivals Available</div>
+        <h1>Discover Products You'll <span>Love</span></h1>
+        <p>Shop from thousands of premium products across electronics, fashion, books, sports and more — delivered right to your door.</p>
+        <div class="search-bar">
+          <input type="text" id="heroSearch" placeholder="Search products, brands, categories..." autocomplete="off">
+          <button id="searchBtn">Search</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <div class="section">
+      <div class="section-title"><span></span> Browse Products</div>
+
+      <!-- Category Filter -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" onclick="filterByCategory('All')">All</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Populated by products.js -->
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2024 <strong>ShopZone</strong> — Premium E-Commerce Experience. All rights reserved.</p>
+    <p style="margin-top:.5rem">Built with ❤️ using Node.js + Express + MySQL</p>
+  </footer>
+
+  <script src="/js/main.js?v=4"></script>
+  <script src="/js/products.js?v=4"></script>
+</body>
+</html>

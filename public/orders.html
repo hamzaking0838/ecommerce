@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — ShopZone</title>
+  <meta name="description" content="View your order history and track your purchases on ShopZone.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="page-content">
+    <div class="page-header">
+      <h1>📦 My Orders</h1>
+      <p>Track and manage all your purchases</p>
+    </div>
+
+    <!-- Stats bar -->
+    <div id="orderStats" style="max-width:860px; margin:1.5rem auto; padding:0 2rem; display:flex; gap:1rem; flex-wrap:wrap;"></div>
+
+    <div class="orders-container" id="ordersContainer">
+      <div class="spinner-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2024 <strong>ShopZone</strong> — Premium E-Commerce Experience.</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/orders.js"></script>
+</body>
+</html>

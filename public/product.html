@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — ShopZone</title>
+  <meta name="description" content="View detailed product information, specs and reviews on ShopZone.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="page-content">
+    <div class="product-detail-container">
+      <a href="/index.html" class="back-btn">← Back to Products</a>
+      <div id="productDetailContent">
+        <div class="spinner-wrap"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="reviews-section" id="reviewsSection">
+      <div class="section-title"><span></span> Customer Reviews</div>
+      
+      <div id="reviewFormContainer" class="review-form-container" style="display:none; margin-bottom: 2rem;">
+        <h4>Write a Review</h4>
+        <form id="reviewForm">
+          <div style="margin-bottom: 1rem;">
+            <label>Rating (1-5):</label>
+            <input type="number" id="reviewRating" min="1" max="5" value="5" required style="width: 60px; padding: 0.5rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--text);">
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <label>Comment:</label>
+            <textarea id="reviewComment" rows="4" style="width: 100%; padding: 0.5rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--text); resize: vertical;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+      </div>
+      <div id="loginPrompt" style="margin-bottom: 2rem;">
+        <p><a href="/login.html" style="color: var(--primary);">Log in</a> to write a review.</p>
+      </div>
+
+      <div id="reviewsList" class="reviews-list">
+        <!-- Reviews will be loaded here -->
+        <div class="spinner-wrap"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="related-section" id="relatedSection"></div>
+  </div>
+
+  <footer>
+    <p>© 2024 <strong>ShopZone</strong> — Premium E-Commerce Experience.</p>
+  </footer>
+
+  <script src="/js/main.js?v=4"></script>
+  <script src="/js/product-detail.js?v=4"></script>
+</body>
+</html>

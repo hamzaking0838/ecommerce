@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — ShopZone</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <style>
+    body { background: var(--bg2); }
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+    .admin-sidebar {
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .admin-logo {
+      font-size: 1.5rem; font-weight: 800;
+      background: var(--grad); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 2.5rem; display: block;
+    }
+    .admin-nav {
+      display: flex; flex-direction: column; gap: .5rem;
+    }
+    .admin-nav a {
+      padding: .85rem 1rem; border-radius: var(--r2);
+      color: var(--text2); font-weight: 600; font-size: .95rem;
+      transition: var(--t);
+    }
+    .admin-nav a:hover, .admin-nav a.active {
+      background: rgba(108,99,255,.1); color: var(--accent);
+    }
+    .admin-main {
+      padding: 2.5rem; max-width: 1200px;
+    }
+    .admin-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 2rem;
+    }
+    .admin-header h1 { font-size: 1.8rem; font-weight: 800; }
+    
+    /* Table Styles */
+    .admin-table-wrap {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); overflow-x: auto;
+    }
+    .admin-table {
+      width: 100%; border-collapse: collapse; text-align: left;
+    }
+    .admin-table th, .admin-table td {
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+      font-size: .9rem;
+    }
+    .admin-table th { font-weight: 700; color: var(--text2); background: rgba(0,0,0,.2); }
+    .admin-table tr:hover td { background: var(--card-hover); }
+    .admin-table tr:last-child td { border-bottom: none; }
+    
+    /* Modals */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; z-index: 1000;
+      opacity: 0; pointer-events: none; transition: var(--t);
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: auto; }
+    .modal {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 2rem; width: 100%; max-width: 540px;
+      transform: translateY(20px) scale(.95); transition: var(--t);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-overlay.show .modal { transform: translateY(0) scale(1); }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+    }
+    .modal-header h2 { font-size: 1.4rem; font-weight: 700; }
+    .close-modal {
+      background: none; border: none; color: var(--text3); font-size: 1.5rem; cursor: pointer;
+    }
+    
+    /* Utilities */
+    .flex-center { display: flex; align-items: center; gap: .5rem; }
+    .action-btn {
+      padding: .4rem .7rem; border-radius: 6px; font-size: .8rem; font-weight: 600;
+      border: 1px solid var(--border2); background: var(--bg3); color: var(--text);
+      transition: var(--t); cursor: pointer;
+    }
+    .action-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .action-btn-danger:hover { border-color: var(--danger); color: var(--danger); }
+  </style>
+</head>
+<body>
+
+  <div class="admin-layout" id="adminLayout" style="display: none;">
+    <aside class="admin-sidebar">
+      <a href="/index.html" class="admin-logo">ShopZone Admin</a>
+      <nav class="admin-nav">
+        <a href="#orders" class="active" onclick="switchTab('orders')">📦 Orders</a>
+        <a href="#products" onclick="switchTab('products')">🛍️ Products</a>
+        <a href="#users" onclick="switchTab('users')">👥 Users</a>
+        <a href="#" onclick="logout()" style="color:var(--danger); margin-top:1rem;">🚪 Logout</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      
+      <!-- Orders Section -->
+      <section id="sec-orders" class="admin-section">
+        <div class="admin-header">
+          <h1>Manage Orders</h1>
+          <button class="btn btn-outline" onclick="loadOrders()">↻ Refresh</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="ordersTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section id="sec-products" class="admin-section" style="display: none;">
+        <div class="admin-header">
+          <h1>Manage Products</h1>
+          <button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="productsTable">
+            <thead>
+              <tr>
+                <th>ID / Img</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Users Section -->
+      <section id="sec-users" class="admin-section" style="display: none;">
+        <div class="admin-header">
+          <h1>Registered Users</h1>
+          <button class="btn btn-outline" onclick="loadUsers()">↻ Refresh</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="usersTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="productModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="productModalTitle">Add Product</h2>
+        <button class="close-modal" onclick="closeProductModal()">&times;</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="prodId">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="prodName" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price ($)</label>
+            <input type="number" step="0.01" id="prodPrice" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Stock</label>
+            <input type="number" id="prodStock" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="prodCategory" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" id="prodImage" class="form-control" placeholder="https://...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="prodDesc" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:1rem">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
